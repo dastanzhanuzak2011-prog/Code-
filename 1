@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор силы сопротивления</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:500px;margin:30px auto;padding:20px}
+input{width:100%;padding:12px;margin:6px 0 14px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:13px;font-size:17px}
+.result{margin-top:20px;font-size:18px;word-break:break-all}
+</style>
+</head>
+<body>
+<h2>Калькулятор силы сопротивления</h2>
+<p>Fₓ = Cₓ · ρ · V² · S / 2</p>
+
+<label>Cₓ</label>
+<input id="C" type="text" placeholder="безразмерная величина">
+
+<label>ρ (кг/м³)</label>
+<input id="p" type="text" placeholder="кг/м³">
+
+<label>V (м/с)</label>
+<input id="V" type="text" placeholder="м/с">
+
+<label>S (м²)</label>
+<input id="S" type="text" placeholder="м²">
+
+<button onclick="calc()">Рассчитать</button>
+
+<div class="result" id="result"></div>
+
+<script>
+function num(id){
+    return parseFloat(document.getElementById(id).value.replace(',', '.'));
+}
+function calc(){
+    let C=num('C'), p=num('p'), V=num('V'), S=num('S');
+    if([C,p,V,S].some(x => isNaN(x))){
+        document.getElementById('result').textContent='Введите все значения.';
+        return;
+    }
+    let F=C*p*V*V*S/2;
+    document.getElementById('result').textContent='Fₓ = ' + F.toFixed(50) + ' Н';
+}
+</script>
+</body>
+</html>
